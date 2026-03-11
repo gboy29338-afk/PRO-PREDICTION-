@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colour Trading</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#0f172a;
+color:white;
+text-align:center;
+}
+
+header{
+background:#020617;
+padding:15px;
+font-size:24px;
+font-weight:bold;
+}
+
+.container{
+padding:20px;
+}
+
+.timer{
+font-size:30px;
+margin:20px 0;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+margin:20px 0;
+}
+
+.btn{
+padding:15px 30px;
+border:none;
+border-radius:10px;
+font-size:18px;
+color:white;
+cursor:pointer;
+}
+
+.green{
+background:#16a34a;
+}
+
+.red{
+background:#dc2626;
+}
+
+.violet{
+background:#7c3aed;
+}
+
+.prediction{
+background:#020617;
+padding:20px;
+border-radius:10px;
+margin-top:20px;
+}
+
+.history{
+margin-top:20px;
+background:#020617;
+padding:15px;
+border-radius:10px;
+}
+
+.telegram{
+margin-top:25px;
+}
+
+.telegram a{
+background:#0088cc;
+color:white;
+padding:12px 25px;
+text-decoration:none;
+border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+Colour Trading Prediction
+</header>
+
+<div class="container">
+
+<div class="timer">
+Next Result In: <span id="time">30</span>s
+</div>
+
+<div class="buttons">
+<button class="btn green">Green</button>
+<button class="btn red">Red</button>
+<button class="btn violet">Violet</button>
+</div>
+
+<div class="prediction">
+<h2>Prediction</h2>
+<h1 id="number">0</h1>
+<p>Colour: <span id="colour">Green</span></p>
+</div>
+
+<div class="history">
+<h3>Prediction History</h3>
+<ul id="history"></ul>
+</div>
+
+<div class="telegram">
+<a href="#">Join Telegram</a>
+</div>
+
+</div>
+
+<script>
+
+let time=30;
+
+function generatePrediction(){
+
+let number=Math.floor(Math.random()*10);
+let colour="Green";
+
+if(number==0 || number==5){
+colour="Violet";
+}
+else if(number%2==0){
+colour="Red";
+}
+
+document.getElementById("number").innerText=number;
+document.getElementById("colour").innerText=colour;
+
+let li=document.createElement("li");
+li.innerText="Number: "+number+" | Colour: "+colour;
+
+document.getElementById("history").prepend(li);
+
+}
+
+setInterval(function(){
+
+time--;
+document.getElementById("time").innerText=time;
+
+if(time<=0){
+generatePrediction();
+time=30;
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
